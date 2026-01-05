@@ -1,7 +1,7 @@
-const express = require("express");
-const path = require("path");
+import express from "express";
+import path from "path";
 
-const startServer = (options) => {
+export const startServer = (options) => {
     const { port, publicPath = "public" } = options;
     const app = express();
     //Middleware, 'use' se encarga de aplicar middleware a la aplicación
@@ -13,6 +13,3 @@ const startServer = (options) => {
     app.listen(port, () => console.log(`Server running on port ${port}`));
 }
 
-module.exports = {
-    startServer,
-}
